@@ -1,7 +1,7 @@
 class Solution {
     public int scoreOfParentheses(String s) {
 
-        Stack<Integer>st = new Stack<>();
+        Stack<Integer> st = new Stack<>();
         st.push(0);
         for(int i=0; i<s.length(); i++)
         {
@@ -12,7 +12,7 @@ class Solution {
             }
             else
             {
-                int inner = st.pop();
+                int inner= st.pop();
                 int curr;
                 if(inner == 0)
                 {
