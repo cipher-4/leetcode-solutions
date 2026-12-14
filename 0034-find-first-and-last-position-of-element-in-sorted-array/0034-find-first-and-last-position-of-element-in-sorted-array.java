@@ -1,62 +1,57 @@
 class Solution {
     public int[] searchRange(int[] nums, int target) {
+
+        int lb = lowerBound(nums,target);
         
-        int low = 0;
-        int high = nums.length-1;
-
-        int lb = lower(nums, target);
-        int ub = upper(nums, target);
-
         if(lb == nums.length || nums[lb] != target)
         {
             return new int[]{-1,-1};
         }
+        int ub = upperBound(nums,target);
+
         return new int[]{lb,ub-1};
     }
-    public static int lower(int [] arr, int t)
+    static int lowerBound(int [] nums, int target)
     {
-        int low = 0;
-        int high = arr.length-1;
-        int ans = arr.length;
+        int low=0;
+        int high= nums.length-1;
+        int ans= nums.length;
 
-        while(low <= high)
+        while(low<=high)
         {
-            int mid = low+(high-low)/2;
-            if(arr[mid] >= t)
+            int mid= low+(high-low)/2;
+            if(nums[mid] >= target)
             {
-                ans = mid;
+                ans=mid;
                 high = mid-1;
             }
             else
             {
-                low = mid+1;
+                low=mid+1;
             }
         }
         return ans;
     }
 
-    public static int upper(int [] arr, int t)
+    static int upperBound(int [] nums, int target)
     {
-        int low = 0;
-        int high = arr.length-1;
-        int ans = arr.length;
+        int low=0;
+        int high= nums.length-1;
+        int ans= nums.length;
 
-        while(low <= high)
+        while(low<=high)
         {
-            int mid = low+(high-low)/2;
-            if(arr[mid] > t)
+            int mid= low+(high-low)/2;
+            if(nums[mid] > target)
             {
-                ans = mid;
+                ans=mid;
                 high = mid-1;
             }
             else
             {
-                low = mid+1;
+                low=mid+1;
             }
         }
         return ans;
     }
-
-
-
 }
