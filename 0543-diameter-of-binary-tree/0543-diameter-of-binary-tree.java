@@ -23,23 +23,27 @@ class Solution {
         int max = Integer.MIN_VALUE;
         int lh = height(root.left);
         int rh = height(root.right);
+
         int d = lh+rh;
 
         int left = diameterOfBinaryTree(root.left);
         int right = diameterOfBinaryTree(root.right);
+
         max = Math.max(left,right);
 
         return Math.max(max,d);
         
+
     }
-    static int height(TreeNode node)
+    static int height(TreeNode root)
     {
-        if(node == null)
+        if(root == null)
         {
             return 0;
         }
-        int lh = height(node.left);
-        int rh = height(node.right);
-        return 1 + Math.max(lh,rh);
+        int lh = height(root.left);
+        int rh = height(root.right);
+
+        return Math.max(lh,rh)+1;
     }
 }
