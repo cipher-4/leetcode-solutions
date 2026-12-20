@@ -21,12 +21,10 @@ class Solution {
         {
             return res;
         }
-
         res.addAll(postorderTraversal(root.left));
         res.addAll(postorderTraversal(root.right));
         res.add(root.val);
-
-        return res;
         
+        return res;
     }
 }
