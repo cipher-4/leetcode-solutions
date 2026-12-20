@@ -21,7 +21,7 @@ class Solution {
         {
             return res;
         }
-
+        
         res.addAll(inorderTraversal(root.left));
         res.add(root.val);
         res.addAll(inorderTraversal(root.right));
