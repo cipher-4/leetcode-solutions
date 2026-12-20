@@ -22,12 +22,14 @@ class Solution {
         }
         int lh = height(root.left);
         int rh = height(root.right);
+
         if(Math.abs(lh-rh) > 1)
         {
             return false;
         }
         return isBalanced(root.left) && isBalanced(root.right);
     }
+
     static int height(TreeNode root)
     {
         if(root == null)
@@ -37,6 +39,6 @@ class Solution {
         int lh = height(root.left);
         int rh = height(root.right);
 
-        return 1 + Math.max(lh,rh);
+        return Math.max(lh,rh)+1;
     }
 }
