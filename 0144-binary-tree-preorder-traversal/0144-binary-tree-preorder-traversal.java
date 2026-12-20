@@ -15,8 +15,8 @@
  */
 class Solution {
     public List<Integer> preorderTraversal(TreeNode root) {
-
-        ArrayList<Integer> res = new ArrayList<>();
+        
+        List<Integer> res = new ArrayList<>();
         if(root == null)
         {
             return res;
@@ -27,6 +27,5 @@ class Solution {
         res.addAll(preorderTraversal(root.right));
 
         return res;
-        
     }
 }
