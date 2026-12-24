@@ -21,13 +21,7 @@ class Solution {
 
         for(List<Integer> x : res)
         {
-            for(int i=0; i<=x.size(); i++)
-            {
-                if(i==x.size())
-                {
-                    ans.add(x.get(i-1));
-                }
-            }
+            ans.add(x.get(x.size()-1));
         }
         return ans;
     }
