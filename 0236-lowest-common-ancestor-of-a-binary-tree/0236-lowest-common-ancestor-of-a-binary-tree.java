@@ -10,21 +10,46 @@
 class Solution {
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
 
-        if(root == null || root == p || root == q)
-        {
-            return root;
-        }
-        TreeNode left = lowestCommonAncestor(root.left,p,q);
-        TreeNode right = lowestCommonAncestor(root.right,p,q);
+        List<TreeNode> rp = new ArrayList<>();
+        List<TreeNode> rq = new ArrayList<>();
+        findPath(root,p.val,rp); 
+        findPath(root,q.val,rq);
 
-        if(left != null && right != null)
+        TreeNode ans = null;
+
+        for(int i=0; i<Math.min(rp.size(),rq.size()); i++)
         {
-            return root;
+            if(rp.get(i).equals(rq.get(i)))
+            {
+                ans = rp.get(i);
+            }
+            else
+            {
+                break;
+            }
         }
-        if(left != null)
+        return ans;
+    }
+    
+    static boolean findPath(TreeNode root, int d, List<TreeNode> res)
+    {
+        
+        if(root == null)
         {
-            return left;
+            return false;
         }
-        return right;
+
+        res.add(root);
+
+        if(root.val == d)
+        {
+            return true;
+        }
+        if(findPath(root.left,d,res) || findPath(root.right,d,res))
+        {
+            return true;
+        }
+        res.remove(res.size()-1);
+        return false;
     }
 }
