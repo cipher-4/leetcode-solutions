@@ -16,11 +16,12 @@
 class BSTIterator {
 
     Stack<TreeNode> st = new Stack<>();
+    
     public BSTIterator(TreeNode root) {
-        
+
         pushLeft(root);
-        
     }
+
     public void pushLeft(TreeNode node)
     {
         while(node != null)
@@ -29,14 +30,15 @@ class BSTIterator {
             node = node.left;
         }
     }
+   
     
     public int next() {
-
-        TreeNode f = st.pop();
-
-        pushLeft(f.right);
         
+        TreeNode f = st.pop();
+        pushLeft(f.right);
+
         return f.val;
+       
     }
     
     public boolean hasNext() {
