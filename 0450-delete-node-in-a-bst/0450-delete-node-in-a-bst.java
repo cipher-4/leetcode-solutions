@@ -38,16 +38,17 @@ class Solution {
             {
                 return root.left;
             }
+            
+            TreeNode curr = root.right;
 
-            TreeNode check = root.right;
-            while(check.left != null)
+            while(curr.left != null)
             {
-                check = check.left;
+                curr = curr.left;
             }
 
-            root.val = check.val;
+            root.val = curr.val;
 
-            root.right = deleteNode(root.right,check.val);
+            root.right = deleteNode(root.right,curr.val);
         }
         return root;
     }
